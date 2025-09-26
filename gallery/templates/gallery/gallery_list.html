@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Gallery{% endblock %}
+{% block content %}
+<h2>รูปทั้งหมด</h2>
+<div class="grid">
+  {% for photo in photos %}
+    <article class="card">
+      <a href="{% url 'gallery:detail' photo.pk %}">
+        <img src="{{ photo.image.url }}" alt="{{ photo.title }}">
+      </a>
+      <h3>{{ photo.title }}</h3>
+      <p class="desc">{{ photo.description|truncatewords:20 }}</p>
+    </article>
+  {% empty %}
+    <p>ยังไม่มีรูป</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ photo.title }}{% endblock %}
+{% block content %}
+<article class="detail">
+  <h2>{{ photo.title }}</h2>
+  <img src="{{ photo.image.url }}" alt="{{ photo.title }}">
+  <div class="description">
+    <p>{{ photo.description|linebreaks }}</p>
+  </div>
+  <p><a href="{% url 'gallery:list' %}">กลับไปหน้ารวม</a></p>
+</article>
+{% endblock %}
